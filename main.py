@@ -18,9 +18,14 @@ BIO = (
     "Six feet tall in metric. I go in circles, bump into things, and always come back to you. Swipe right — I cleaned your place while you were deciding."
 )
 
+# The gate counts every character: guard the line so a later typo cannot
+# silently change its length.
+EXPECTED_LEN = 148
+
 
 def bio_text() -> str:
     """The entry line, fixed text."""
+    assert len(BIO) == EXPECTED_LEN, "entry line must stay 148 characters"
     return BIO
 
 
